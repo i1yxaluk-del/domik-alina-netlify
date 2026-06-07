@@ -312,17 +312,6 @@ export const handler = async (event) => {
         const user = await auth(event.headers); return await deleteUpload(scope, filename, user)
       }
     }
-    if (path === '/debug' && method === 'GET') {
-      const hasUrl = !!process.env.SUPABASE_URL
-      const hasKey = !!process.env.SUPABASE_SERVICE_KEY
-      let dbTest = 'no-data'
-      try {
-        const { data, error } = await supabase.from('users').select('email').limit(1)
-        if (error) dbTest = 'error: ' + error.message
-        else dbTest = data.length ? 'ok: ' + data[0].email : 'empty'
-      } catch (e) { dbTest = 'catch: ' + e.message }
-      return ok({ SUPABASE_URL: hasUrl, SUPABASE_SERVICE_KEY: hasKey, dbTest })
-    }
     if (path === '/setup' && method === 'POST') return await setup()
     return err('Не найдено', 404)
   } catch (e) {

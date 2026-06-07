@@ -15,7 +15,7 @@ export default function AdminLogin() {
     setBusy(true); setErr('')
     try {
       const r = await api.login(login.trim(), password)
-      setToken(r.access_token)
+      setToken(r.token)
       nav('/admin/leads')
     } catch {
       setErr('Неверные логин или пароль')
